@@ -1,0 +1,22 @@
+{
+  "name": "copy-as-markdown-link",
+  "version": "0.0.1",
+  "description": "Copy selected text as a Markdown link [text](url)",
+  "scripts": {
+    "package": "bash scripts/package.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jukanntenn/copy-as-markdown-link.git"
+  },
+  "keywords": [
+    "chrome-extension",
+    "markdown",
+    "productivity",
+    "context-menu",
+    "browser-extension"
+  ],
+  "author": "jukanntenn",
+  "license": "MIT",
+  "homepage": "https://github.com/jukanntenn/copy-as-markdown-link#readme"
+}

@@ -1,0 +1,14 @@
+{
+  "extensionName": {
+    "message": "複製為 Markdown 連結"
+  },
+  "extensionDesc": {
+    "message": "將選取文字複製為 Markdown 連結 [文字](連結)"
+  },
+  "contextMenuTitle": {
+    "message": "複製為 Markdown 連結"
+  },
+  "commandDescription": {
+    "message": "將選取文字複製為 Markdown 連結"
+  }
+}

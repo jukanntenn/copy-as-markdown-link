@@ -1,0 +1,33 @@
+# Build outputs
+dist/
+build/
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node
+node_modules/
+package-lock.json
+npm-debug.log
+yarn-error.log
+
+# Temp files
+*.tmp
+*.log
+*.bak
+
+# Python
+.venv/
+__pycache__/
+
+# Store assets (screenshots will be added manually)
+# store/

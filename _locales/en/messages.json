@@ -1,0 +1,14 @@
+{
+  "extensionName": {
+    "message": "Copy as Markdown Link"
+  },
+  "extensionDesc": {
+    "message": "Copy selected text as a Markdown link [text](url)"
+  },
+  "contextMenuTitle": {
+    "message": "Copy as Markdown Link"
+  },
+  "commandDescription": {
+    "message": "Copy selected text as Markdown link"
+  }
+}

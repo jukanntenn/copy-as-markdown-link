@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extensionName__",
+  "version": "0.0.1",
+  "default_locale": "en",
+  "description": "__MSG_extensionDesc__",
+  "author": "jukanntenn",
+  "homepage_url": "https://github.com/jukanntenn/copy-as-markdown-link",
+  "permissions": ["contextMenus", "activeTab", "scripting"],
+  "commands": {
+    "copy-as-markdown-link": {
+      "suggested_key": {
+        "default": "Ctrl+Z"
+      },
+      "description": "__MSG_commandDescription__"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "__MSG_extensionName__"
+  }
+}

@@ -1,0 +1,78 @@
+name: Tag Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Extract version from tag
+        id: get-version
+        run: echo "VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+
+      - name: Package extension
+        run: |
+          chmod +x scripts/package.sh
+          npm run package
+
+      - name: Verify package
+        run: |
+          echo "Checking package contents..."
+          unzip -l dist/copy-as-markdown-link-v*.zip
+
+      - name: Rename zip to match tag version
+        run: |
+          TAG_VERSION=${{ steps.get-version.outputs.VERSION }}
+          ORIGINAL_ZIP=$(ls dist/copy-as-markdown-link-v*.zip)
+          NEW_ZIP="dist/copy-as-markdown-link-v${TAG_VERSION}.zip"
+          if [ "$ORIGINAL_ZIP" != "$NEW_ZIP" ]; then
+            mv "$ORIGINAL_ZIP" "$NEW_ZIP"
+          fi
+          echo "Renamed to: $NEW_ZIP"
+
+      - name: Generate Release Notes
+        id: release-notes
+        run: |
+          VERSION=${{ steps.get-version.outputs.VERSION }}
+          cat << EOF >> $GITHUB_OUTPUT
+          BODY<<MARKER
+          ## Installation
+
+          1. Download \`copy-as-markdown-link-v${VERSION}.zip\` from the assets below
+          2. Extract the zip file
+          3. Go to \`chrome://extensions/\` in Chrome/Edge
+          4. Enable **Developer mode**
+          5. Click **Load unpacked** and select the extracted folder
+
+          ---
+
+          ## What's Changed
+          MARKER
+          EOF
+
+      - name: Create Draft Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            dist/copy-as-markdown-link-v*.zip
+          body: ${{ steps.release-notes.outputs.BODY }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          draft: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
